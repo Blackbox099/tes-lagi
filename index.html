@@ -847,11 +847,8 @@
   </footer>
 
   <script>
-    // ==========================================
-    // KONFIGURASI UTAMA (EDIT BAGIAN INI)
-    // ==========================================
-    const APPS_SCRIPT_URL = "";
-    const WA_PENGURUS = "6281200000000"; // Format internasional tanpa '+', contoh: 6281234567890
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyvNrOcqU1NSq16LvUxlpCYpCSIBe8tgGPma6wacT1Kyh-ro5gOQ53b5wsdINSmyfhzEA/exec";
+    const WA_PENGURUS = "6281200000000";
     const WA_PENGURUS_LABEL = "0812-0000-0000";
     const WA_PENGURUS_PESAN = "Assalamu'alaikum, saya warga RT 004 / RW 004 Cilandak Timur ingin bertanya/berkoordinasi.";
 
@@ -897,7 +894,6 @@
     let activeFilter = "semua";
     let activeMonth = "semua";
 
-    // Pasang link & teks WhatsApp Pengurus
     const waClean = (WA_PENGURUS || "").replace(/\D/g, "");
     const waBtn = document.getElementById("waPengurusBtn");
     const waDisplay = document.getElementById("waDisplayText");
@@ -908,7 +904,6 @@
       waDisplay.textContent = `WhatsApp: ${WA_PENGURUS_LABEL}`;
     }
 
-    // Menu mobile
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
     menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
@@ -986,7 +981,6 @@
       });
     });
 
-    // Ekstrak kunci bulan & label bahasa Indonesia dari kolom tanggal
     const BULAN_MAP = {
       jan: { key: "01", label: "Januari" },
       januari: { key: "01", label: "Januari" },
