@@ -684,3 +684,514 @@
         </div>
 
         <div class="grid-3" id="pengumumanGrid"></div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Layanan Warga Online</h2>
+            <p>Kirim pengajuan surat pengantar, laporan tamu, atau aspirasi lingkungan.</p>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <h3>Form Pengajuan & Laporan Warga</h3>
+          <form id="wargaForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="tipe_form">Jenis Layanan</label>
+                <select id="tipe_form" name="tipe_form" required>
+                  <option value="Surat Pengantar">Surat Pengantar (Domisili / KTP / KK / dll.)</option>
+                  <option value="Lapor Tamu">Lapor Tamu / Penghuni Baru</option>
+                  <option value="Aspirasi">Aspirasi / Keluhan Lingkungan</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Sesuai KTP" required />
+              </div>
+
+              <div class="field">
+                <label for="nik">NIK (Opsional untuk Aspirasi)</label>
+                <input type="text" id="nik" name="nik" placeholder="16 digit NIK" />
+              </div>
+
+              <div class="field">
+                <label for="wa">Nomor WhatsApp Aktif</label>
+                <input type="text" id="wa" name="wa" placeholder="Contoh: 0812xxxxxxxx" required />
+              </div>
+
+              <div class="field full">
+                <label for="alamat">Alamat / Blok / No. Rumah</label>
+                <input type="text" id="alamat" name="alamat" placeholder="RT 004 / RW 004, Cilandak Timur" required />
+              </div>
+
+              <div class="field full">
+                <label for="detail">Keperluan / Detail Laporan</label>
+                <textarea id="detail" name="detail" rows="3" placeholder="Tuliskan keperluan surat, data tamu, atau detail aspirasi warga..." required></textarea>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 18px;">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Kirim Pengajuan</button>
+            </div>
+
+            <div class="status-msg" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="kas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Catatan Kas Lingkungan</h2>
+            <p>Rekap pemasukan dan pengeluaran kas RT 004 / RW 004.</p>
+          </div>
+          <div class="kas-toolbar">
+            <label for="kasMonthFilter">Pilih Bulan:</label>
+            <select id="kasMonthFilter">
+              <option value="semua">Semua Bulan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kas-summary">
+          <div class="stat-box">
+            <small>Total Pemasukan</small>
+            <strong id="totalMasuk" class="masuk">Rp0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Total Pengeluaran</small>
+            <strong id="totalKeluar" class="keluar">Rp0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Saldo Kas Saat Ini</small>
+            <strong id="saldoKas">Rp0</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Uraian</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+              </tr>
+            </thead>
+            <tbody id="kasBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Kontak & Koordinasi Pengurus</h2>
+            <p>Hubungi pengurus untuk keperluan administratif atau koordinasi warga.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div>
+              <span class="badge badge-layanan">Pengurus Lingkungan</span>
+              <h3>Ketua RT 004 / RW 004</h3>
+              <p>Koordinasi warga, persetujuan surat pengantar, dan informasi kegiatan lingkungan.</p>
+              <div class="meta" id="waDisplayText">WhatsApp: 0812-0000-0000</div>
+            </div>
+            <div class="btn-row">
+              <a href="#" id="waPengurusBtn" target="_blank" rel="noopener" class="btn btn-outline">
+                Chat WhatsApp Pengurus
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge badge-rutin">Lokasi Wilayah</span>
+              <h3>Kelurahan Cilandak Timur</h3>
+              <p>Kecamatan Pasar Minggu, Jakarta Selatan · Layanan administrasi warga RT 004 / RW 004.</p>
+            </div>
+            <div class="btn-row">
+              <a href="#layanan" class="btn btn-outline">Isi Form Online</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <span class="badge badge-kegiatan" id="modalBadge">Info</span>
+      <h3 id="modalTitle">Judul</h3>
+      <div class="meta" id="modalMeta" style="margin-bottom: 12px;"></div>
+      <p id="modalBody"></p>
+      <button class="btn btn-primary" id="closeModal">Tutup</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      Portal 04/04 Cilandak Timur · Dibuat untuk kemudahan informasi & layanan warga
+    </div>
+  </footer>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfLMGH9942lOKxSUrkVap8waweVUJ9RwfZZQrkIaWIfXc6NOtcKvda064STkWkmmeS/exec";
+    const WA_PENGURUS = "6281200000000";
+    const WA_PENGURUS_LABEL = "0812-0000-0000";
+    const WA_PENGURUS_PESAN = "Assalamu'alaikum, saya warga RT 004 / RW 004 Cilandak Timur ingin bertanya/berkoordinasi.";
+
+    const fallbackPengumuman = [
+      {
+        id: "1",
+        kategori: "kegiatan",
+        tanggal: "06 Des 2026",
+        judul: "Kerja Bakti & Bersih Saluran Air Lingkungan",
+        lokasi: "Area RT 004 / RW 004",
+        ringkasan: "Gotong royong pembersihan saluran air dan perapian lingkungan jelang musim hujan.",
+        isi: "Ajak warga untuk berkumpul pukul 07.30 WIB dengan membawa alat kebersihan masing-masing. Air minum dan konsumsi ringan disiapkan pengurus."
+      },
+      {
+        id: "2",
+        kategori: "rutin",
+        tanggal: "10 Des 2026",
+        judul: "Jadwal Posyandu & Layanan Kesehatan Warga",
+        lokasi: "Balai / Pos Warga",
+        ringkasan: "Pemeriksaan kesehatan rutin balita dan warga lanjut usia bersama kader setempat.",
+        isi: "Pelayanan dimulai pukul 08.30 WIB sampai selesai. Harap membawa kartu kontrol atau identitas bila ada."
+      },
+      {
+        id: "3",
+        kategori: "layanan",
+        tanggal: "01 Des 2026",
+        judul: "Pengajuan Surat Pengantar Kini Bisa via Form Online",
+        lokasi: "Layanan Warga Online",
+        ringkasan: "Warga dapat mengisi data awal secara online sebelum proses verifikasi pengurus.",
+        isi: "Pastikan nama, NIK, alamat, dan nomor WhatsApp aktif terisi dengan benar agar pengurus dapat menghubungi proses lanjutan."
+      }
+    ];
+
+    const fallbackKas = [
+      { tanggal: "01 Des 2026", uraian: "Iuran kas warga bulan berjalan", jenis: "masuk", nominal: 1500000 },
+      { tanggal: "03 Des 2026", uraian: "Pembelian plastik sampah & perlengkapan kerja bakti", jenis: "keluar", nominal: 275000 },
+      { tanggal: "05 Nov 2026", uraian: "Iuran kas warga bulan sebelumnya", jenis: "masuk", nominal: 1400000 },
+      { tanggal: "18 Nov 2026", uraian: "Perawatan lampu penerangan jalan lingkungan", jenis: "keluar", nominal: 350000 }
+    ];
+
+    let allPengumuman = [...fallbackPengumuman];
+    let allKas = [...fallbackKas];
+    let activeFilter = "semua";
+    let activeMonth = "semua";
+
+    const waClean = (WA_PENGURUS || "").replace(/\D/g, "");
+    const waBtn = document.getElementById("waPengurusBtn");
+    const waDisplay = document.getElementById("waDisplayText");
+    if (waClean) {
+      waBtn.href = `https://wa.me/${waClean}?text=${encodeURIComponent(WA_PENGURUS_PESAN)}`;
+    }
+    if (waDisplay && WA_PENGURUS_LABEL) {
+      waDisplay.textContent = `WhatsApp: ${WA_PENGURUS_LABEL}`;
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+
+    document.querySelectorAll("#mainNav a").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll("#mainNav a").forEach((a) => a.classList.remove("active"));
+        link.classList.add("active");
+        mainNav.classList.remove("open");
+      });
+    });
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function badgeClass(kat) {
+      const k = (kat || "").toLowerCase();
+      if (k === "rutin") return "badge-rutin";
+      if (k === "layanan") return "badge-layanan";
+      return "badge-kegiatan";
+    }
+
+    function renderPengumuman() {
+      const grid = document.getElementById("pengumumanGrid");
+      const filtered = activeFilter === "semua"
+        ? allPengumuman
+        : allPengumuman.filter((item) => (item.kategori || "").toLowerCase() === activeFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p>Belum ada informasi untuk kategori ini.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <article class="card">
+          <div>
+            <span class="badge ${badgeClass(item.kategori)}">${item.kategori || "Info"}</span>
+            <h3>${item.judul || "-"}</h3>
+            <div class="meta">${item.tanggal || ""} ${item.lokasi ? "· " + item.lokasi : ""}</div>
+            <p style="margin-top: 8px;">${item.ringkasan || ""}</p>
+          </div>
+          <button class="link-btn" data-idx="${idx}">Baca selengkapnya →</button>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".link-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.idx)];
+          openModal(item);
+        });
+      });
+    }
+
+    const modal = document.getElementById("detailModal");
+    function openModal(item) {
+      document.getElementById("modalBadge").className = "badge " + badgeClass(item.kategori);
+      document.getElementById("modalBadge").textContent = item.kategori || "Info";
+      document.getElementById("modalTitle").textContent = item.judul || "";
+      document.getElementById("modalMeta").textContent = `${item.tanggal || ""} ${item.lokasi ? "· " + item.lokasi : ""}`;
+      document.getElementById("modalBody").textContent = item.isi || item.ringkasan || "";
+      modal.classList.add("open");
+    }
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderPengumuman();
+      });
+    });
+
+    const BULAN_MAP = {
+      jan: { key: "01", label: "Januari" },
+      januari: { key: "01", label: "Januari" },
+      feb: { key: "02", label: "Februari" },
+      februari: { key: "02", label: "Februari" },
+      mar: { key: "03", label: "Maret" },
+      maret: { key: "03", label: "Maret" },
+      apr: { key: "04", label: "April" },
+      april: { key: "04", label: "April" },
+      mei: { key: "05", label: "Mei" },
+      may: { key: "05", label: "Mei" },
+      jun: { key: "06", label: "Juni" },
+      juni: { key: "06", label: "Juni" },
+      jul: { key: "07", label: "Juli" },
+      juli: { key: "07", label: "Juli" },
+      agu: { key: "08", label: "Agustus" },
+      ags: { key: "08", label: "Agustus" },
+      agustus: { key: "08", label: "Agustus" },
+      sep: { key: "09", label: "September" },
+      september: { key: "09", label: "September" },
+      okt: { key: "10", label: "Oktober" },
+      oct: { key: "10", label: "Oktober" },
+      oktober: { key: "10", label: "Oktober" },
+      nov: { key: "11", label: "November" },
+      november: { key: "11", label: "November" },
+      des: { key: "12", label: "Desember" },
+      dec: { key: "12", label: "Desember" },
+      desember: { key: "12", label: "Desember" }
+    };
+
+    const BULAN_NAMA = {
+      "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+      "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+      "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+    };
+
+    function parseMonthInfo(tanggalVal) {
+      if (!tanggalVal) return null;
+      if (tanggalVal instanceof Date && !isNaN(tanggalVal)) {
+        const y = tanggalVal.getFullYear();
+        const m = String(tanggalVal.getMonth() + 1).padStart(2, "0");
+        return { key: `${y}-${m}`, label: `${BULAN_NAMA[m]} ${y}` };
+      }
+
+      const raw = String(tanggalVal).trim();
+      const isoMatch = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (isoMatch) {
+        const y = isoMatch[1];
+        const m = String(isoMatch[2]).padStart(2, "0");
+        if (BULAN_NAMA[m]) return { key: `${y}-${m}`, label: `${BULAN_NAMA[m]} ${y}` };
+      }
+
+      const dmyMatch = raw.match(/^\d{1,2}[-/](\d{1,2})[-/](\d{4})/);
+      if (dmyMatch) {
+        const m = String(dmyMatch[1]).padStart(2, "0");
+        const y = dmyMatch[2];
+        if (BULAN_NAMA[m]) return { key: `${y}-${m}`, label: `${BULAN_NAMA[m]} ${y}` };
+      }
+
+      const lower = raw.toLowerCase();
+      const yearMatch = lower.match(/\b(20\d{2})\b/);
+      const year = yearMatch ? yearMatch[1] : "";
+      for (const token of Object.keys(BULAN_MAP)) {
+        const regex = new RegExp(`\\b${token}\\b`, "i");
+        if (regex.test(lower)) {
+          const info = BULAN_MAP[token];
+          return {
+            key: year ? `${year}-${info.key}` : info.key,
+            label: year ? `${info.label} ${year}` : info.label
+          };
+        }
+      }
+      return null;
+    }
+
+    function populateMonthFilter(kasList) {
+      const select = document.getElementById("kasMonthFilter");
+      const map = new Map();
+      (kasList || []).forEach((row) => {
+        const info = parseMonthInfo(row.tanggal);
+        if (info && !map.has(info.key)) {
+          map.set(info.key, info.label);
+        }
+      });
+
+      const sortedKeys = Array.from(map.keys()).sort().reverse();
+      if (activeMonth !== "semua" && !map.has(activeMonth)) {
+        activeMonth = "semua";
+      }
+
+      select.innerHTML = `<option value="semua">Semua Bulan</option>` + sortedKeys.map((k) =>
+        `<option value="${k}" ${k === activeMonth ? "selected" : ""}>${map.get(k)}</option>`
+      ).join("");
+    }
+
+    document.getElementById("kasMonthFilter").addEventListener("change", (e) => {
+      activeMonth = e.target.value;
+      renderKas(allKas);
+    });
+
+    function renderKas(kasList) {
+      const tbody = document.getElementById("kasBody");
+      const items = (kasList || []).filter((row) => {
+        if (activeMonth === "semua") return true;
+        const info = parseMonthInfo(row.tanggal);
+        return info && info.key === activeMonth;
+      });
+
+      let masuk = 0;
+      let keluar = 0;
+
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada catatan kas untuk pilihan bulan ini.</td></tr>`;
+      } else {
+        tbody.innerHTML = items.map((row) => {
+          const jenis = (row.jenis || "").toLowerCase();
+          const nominal = Number(row.nominal || 0);
+          if (jenis === "masuk") masuk += nominal;
+          if (jenis === "keluar") keluar += nominal;
+
+          return `
+            <tr>
+              <td>${row.tanggal || "-"}</td>
+              <td>${row.uraian || "-"}</td>
+              <td class="${jenis === "keluar" ? "keluar" : "masuk"}">${jenis === "keluar" ? "Keluar" : "Masuk"}</td>
+              <td class="${jenis === "keluar" ? "keluar" : "masuk"}">${formatRupiah(nominal)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("totalMasuk").textContent = formatRupiah(masuk);
+      document.getElementById("totalKeluar").textContent = formatRupiah(keluar);
+      document.getElementById("saldoKas").textContent = formatRupiah(masuk - keluar);
+    }
+
+    async function loadSheetData() {
+      renderPengumuman();
+      populateMonthFilter(allKas);
+      renderKas(allKas);
+
+      if (!APPS_SCRIPT_URL) return;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "success") {
+          if (Array.isArray(data.pengumuman) && data.pengumuman.length) {
+            allPengumuman = data.pengumuman;
+            renderPengumuman();
+          }
+          if (Array.isArray(data.kas) && data.kas.length) {
+            allKas = data.kas;
+            populateMonthFilter(allKas);
+            renderKas(allKas);
+          }
+        }
+      } catch (err) {
+        console.warn("Gagal memuat data dari Google Sheets, memakai data bawaan:", err);
+      }
+    }
+
+    const wargaForm = document.getElementById("wargaForm");
+    const formStatus = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+
+    wargaForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "status-msg";
+      formStatus.style.display = "none";
+
+      const payload = {
+        tipe_form: document.getElementById("tipe_form").value,
+        nama: document.getElementById("nama").value.trim(),
+        nik: document.getElementById("nik").value.trim(),
+        wa: document.getElementById("wa").value.trim(),
+        alamat: document.getElementById("alamat").value.trim(),
+        detail: document.getElementById("detail").value.trim()
+      };
+
+      if (!APPS_SCRIPT_URL) {
+        formStatus.className = "status-msg ok";
+        formStatus.textContent = "Mode uji coba tampil: form siap terkirim (URL Google Apps Script belum dipasang).";
+        wargaForm.reset();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        formStatus.className = "status-msg ok";
+        formStatus.textContent = "Pengajuan berhasil dikirim dan tercatat. Pengurus akan menindaklanjuti.";
+        wargaForm.reset();
+      } catch (err) {
+        formStatus.className = "status-msg err";
+        formStatus.textContent = "Terjadi kendala saat mengirim data. Silakan coba beberapa saat lagi.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Pengajuan";
+      }
+    });
+
+    loadSheetData();
+  </script>
+</body>
+</html>
